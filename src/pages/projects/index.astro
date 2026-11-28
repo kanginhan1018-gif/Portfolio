@@ -25,12 +25,6 @@ const allTags = [...new Set(projects.flatMap(labels))].sort((a, b) => a.localeCo
     <h1><T en="Projects" ko="프로젝트" /></h1>
     <LangToggle />
   </div>
-  <ul class="plain">
-    <li class="card">
-      <h2 style="margin:0 0 4px"><a href={url('/packing/')}><T en="Packing series: 3D container loading" ko="Packing 시리즈: 3D 컨테이너 적재" /></a></h2>
-      <p class="muted" style="margin:0"><T en="One page per algorithm (concept and equations) and a chronological project record. Written in Korean." ko="알고리즘별 개념과 수식 6편, 그리고 진행 순서대로 정리한 프로젝트 기록 10편입니다." /></p>
-    </li>
-  </ul>
   {projects.length === 0 ? (
     <p class="muted"><T en="No projects yet." ko="아직 프로젝트가 없습니다." /></p>
   ) : (
@@ -38,6 +32,12 @@ const allTags = [...new Set(projects.flatMap(labels))].sort((a, b) => a.localeCo
       <div class="filters" role="group" aria-label="Filter by tag" data-en-label="Filter by tag" data-ko-label="태그로 거르기">
         {allTags.map((t) => <button type="button" class="chip" data-tag={t} aria-pressed="false"><T en={t} ko={koLabel.get(t)} /></button>)}
       </div>
+      <ul class="plain">
+        <li class="card">
+          <h2 style="margin:0 0 4px"><a href={url('/packing/')}><T en="Packing series: 3D container loading" ko="Packing 시리즈: 3D 컨테이너 적재" /></a></h2>
+          <p class="muted" style="margin:0"><T en="One page per algorithm (concept and equations) and a chronological project record. Written in Korean." ko="알고리즘별 개념과 수식 6편, 그리고 진행 순서대로 정리한 프로젝트 기록 10편입니다." /></p>
+        </li>
+      </ul>
       <ul class="plain">
         {projects.map((p) => {
           const k = koById.get(p.id);
