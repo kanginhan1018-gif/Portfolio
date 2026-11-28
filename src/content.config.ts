@@ -45,6 +45,20 @@ const papers = defineCollection({
   }),
 });
 
+// Packing series: Korean-only posts. `algorithms/` has one page per algorithm, `project/` is the chronological record of the 3D container loading project.
+// `part` is the reading order inside each folder.
+const packing = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/packing' }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+    tags: z.array(z.string()),
+    date: z.coerce.date(),
+    part: z.number(),
+    draft: z.boolean().default(false),
+  }),
+});
+
 const activities = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/activities' }),
   schema: z.object({
@@ -55,4 +69,4 @@ const activities = defineCollection({
   }),
 });
 
-export const collections = { projects, projectsKo, papers, activities };
+export const collections = { projects, projectsKo, papers, packing, activities };

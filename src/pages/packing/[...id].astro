@@ -1,0 +1,29 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('packing', (p) => !p.data.draft)).sort((a, b) => a.data.part - b.data.part);
+  return all.map((p) => {
+    const group = all.filter((q) => q.id.split('/')[0] === p.id.split('/')[0]);
+    const i = group.indexOf(p);
+    return { params: { id: p.id }, props: { p, prev: group[i - 1], next: group[i + 1] } };
+  });
+}
+const { p, prev, next } = Astro.props;
+const { Content } = await render(p);
+const d = p.data;
+const isAlgo = p.id.startsWith('algorithms/');
+---
+<Base title={d.title} description={d.summary}>
+  <p><a href={url('/packing/')}>← Packing 시리즈</a> · {isAlgo ? '알고리즘' : '프로젝트 기록'}</p>
+  <h1>{d.title}</h1>
+  <p class="muted">{d.date.toISOString().slice(0, 10)}</p>
+  <article lang="ko"><Content /></article>
+  <p>
+    {prev && <a href={url(`/packing/${prev.id}/`)}>← {prev.data.title}</a>}
+    {prev && next && ' · '}
+    {next && <a href={url(`/packing/${next.id}/`)}>{next.data.title} →</a>}
+  </p>
+</Base>

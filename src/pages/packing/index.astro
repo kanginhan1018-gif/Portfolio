@@ -1,0 +1,35 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+
+const all = (await getCollection('packing', (p) => !p.data.draft)).sort((a, b) => a.data.part - b.data.part);
+const algorithms = all.filter((p) => p.id.startsWith('algorithms/'));
+const project = all.filter((p) => p.id.startsWith('project/'));
+---
+<Base title="Packing" description="3D 컨테이너 적재 시리즈: 알고리즘별 개념과 수식, 그리고 프로젝트 기록.">
+  <h1>Packing 시리즈</h1>
+  <p class="muted">직육면체 상자를 컨테이너에 겹침 없이, 아래가 받쳐지게 싣는 문제를 풀어 본 기록입니다. 알고리즘마다 한 페이지씩 개념과 수식을 정리했고, 프로젝트 폴더에는 진행한 일을 순서대로 적었습니다. 실험 수치는 제가 만든 합성 문제 6개와 시드 5개에서 얻은 것이라 경향으로 읽어 주세요.</p>
+
+  <h2 class="section-title sm">알고리즘</h2>
+  <ul class="plain">
+    {algorithms.map((p) => (
+      <li class="card">
+        <h3 style="margin:0 0 4px"><a href={url(`/packing/${p.id}/`)}>{p.data.title}</a></h3>
+        <p class="muted" style="margin:0 0 8px">{p.data.summary}</p>
+        {p.data.tags.map((t) => <span class="chip">{t}</span>)}
+      </li>
+    ))}
+  </ul>
+
+  <h2 class="section-title sm">프로젝트 폴더: 진행 순서</h2>
+  <ol class="plain">
+    {project.map((p) => (
+      <li class="card">
+        <h3 style="margin:0 0 4px"><a href={url(`/packing/${p.id}/`)}>{p.data.title}</a></h3>
+        <p class="muted" style="margin:0 0 8px">{p.data.date.toISOString().slice(0, 10)} · {p.data.summary}</p>
+        {p.data.tags.map((t) => <span class="chip">{t}</span>)}
+      </li>
+    ))}
+  </ol>
+</Base>
